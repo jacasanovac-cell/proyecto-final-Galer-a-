@@ -1,0 +1,286 @@
+/* =========================
+   GENERAL
+========================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #111101;
+}
+
+h1, p {
+    text-align: center;
+}
+
+/* =========================
+   GALERÍA (MOBILE FIRST)
+========================= */
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* TARJETAS */
+figure {
+    margin: 0;
+    padding: 5px;
+    background-color: #2a2a2a;
+    border: 2px solid #4a6cff;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+/* IMÁGENES */
+figure img {
+    width: 100%;
+    height: 150px; /* 🔥 tamaño perfecto */
+    object-fit: cover;
+}
+
+/* TEXTO */
+figcaption {
+    margin-top: 5px;
+}
+
+/* HOVER */
+figure:hover img {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+/* =========================
+   TABLET Y PC (MITAD Y MITAD)
+========================= */
+
+@media (min-width: 772px) {
+    main {
+        grid-template-columns: 1fr 1fr; /* 🔥 50% y 50% */
+    }
+}
+
+/* =========================
+   REDUCIR MOVIMIENTO
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================
+   MODO OSCURO
+========================= */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #f1f1c1;
+    }
+
+    figure {
+        background-color: #1e1e1e;
+        border: 2px solid black;
+    }
+}
+
+/* =========================
+   BOTÓN
+========================= */
+
+.btn-inicio {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: #4a6cff;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+
+
+/* RESET BÁSICO */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ESTILO GENERAL */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 20px;
+  background-color: black;
+  color: white;
+}
+
+/* TEXTO */
+main p {
+  text-align: center;
+  margin: 20px;
+  font-size: 18px;
+}
+
+/* GALERÍA */
+main {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+/* FIGURAS */
+figure {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* IMÁGENES */
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* TAMAÑOS DIFERENTES */
+.img-grande {
+  grid-column: span 2;
+}
+
+.img-normal {
+  grid-column: span 1;
+}
+
+.img-pequena {
+  grid-column: span 1;
+}
+
+/* TEXTO DEBAJO */
+figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* BOTÓN INICIO */
+.btn-inicio {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: black;
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+/* 📱 CELULAR */
+@media (max-width: 600px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .img-grande,
+  .img-normal,
+  .img-pequena {
+    grid-column: span 1;
+  }
+}
+
+/* 📲 TABLET */
+@media (min-width: 601px) and (max-width: 900px) {
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+main p {
+  font-size: 50px;       /* más grande */
+  font-weight: bold;
+  color: #222;           /* color oscuro visible */
+  text-align: center;
+  margin: 50px 0;
+}
+
+
+
+figcaption {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #007BFF;   /* azul moderno */
+  font-weight: bold;
+}
+
+
+figure {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+figure:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+img {
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+figure:hover img {
+  filter: brightness(1.1);
+}
+
+h1 {
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
+main p {
+  font-size: 32px;
+  font-weight: bold;
+  color: #333;
+}
+
+figure {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecer 0.5s ease forwards;
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-inicio {
+  background: #007BFF;
+  transition: 0.3s;
+}
+
+.btn-inicio:hover {
+  background: #0056b3;
+}
